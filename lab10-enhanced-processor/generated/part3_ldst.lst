@@ -1,0 +1,5 @@
+00: 3610    mvt r3, #LED_ADDRESS
+01: 3830    mvt r4, #SW_ADDRESS
+02: 8004    ld  r0, [r4]
+03: A003    st  r0, [r3]
+04: 1E02    mv  pc, #MAIN

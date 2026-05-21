@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+
+# ModelSim
+work/
+transcript
+vsim.wlf
+*.wlf
+
+# Quartus generated files
+db/
+incremental_db/
+output_files/
+*.qws
+*.rpt
+*.summary
+*.sof
+*.pof
+*.jdi
+*.pin
+*.smsg
+*.qdf

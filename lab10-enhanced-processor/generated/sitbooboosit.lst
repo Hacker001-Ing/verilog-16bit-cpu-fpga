@@ -1,0 +1,95 @@
+00: 1400    mv  r2, #0
+01: 1C03    mv  r6, #T1
+02: 6000    sub r0, r0
+03: F42F    bne #FAIL
+04: 1C05    mv  r6, #C1
+05: F207    beq #C2
+06: F02F    b   #FAIL
+07: 5402    add r2, #2
+08: 1C09    mv  r6, #T2
+09: F40B    bne #S1
+0A: 1E2F    mv  pc, #FAIL
+0B: 1C0E    mv  r6, #C3
+0C: F22F    beq #FAIL
+0D: 5402    add r2, #2
+0E: 1C0F    mv  r6, #T3
+0F: 165C    mv  r3, #ALLONES
+10: 8603    ld  r3, [r3]
+11: 5601    add r3, #1
+12: F62F    bcc #FAIL
+13: 1C17    mv  r6, #C4
+14: F816    bcs #C5
+15: F02F    b   #FAIL
+16: 5402    add r2, #2
+17: 1C18    mv  r6, #T4
+18: 1600    mv  r3, #0
+19: 4603    add r3, r3
+1A: F61C    bcc #S2
+1B: 1E2F    mv  pc, #FAIL
+1C: 1C1F    mv  r6, #C6
+1D: F82F    bcs #FAIL
+1E: 5402    add r2, #2
+1F: 1C24    mv  r6, #T5
+20: 185D    mv  r4, #_LDTEST
+21: 8804    ld  r4, [r4]
+22: 17A5    mv  r3, #0x1A5
+23: 6604    sub r3, r4
+24: F42F    bne #FAIL
+25: 5401    add r2, #1
+26: 1C2E    mv  r6, #T6
+27: 17A5    mv  r3, #0x1A5
+28: 185E    mv  r4, #_STTEST
+29: A604    st  r3, [r4]
+2A: 8804    ld  r4, [r4]
+2B: 6604    sub r3, r4
+2C: F42F    bne #FAIL
+2D: 5401    add r2, #1
+2E: 1E33    mv  pc, #PASS
+2F: 3610    mvt r3, #LED_ADDRESS
+30: AC03    st  r6, [r3]
+31: 1A56    mv  r5, #_FAIL
+32: 1E36    mv  pc, #PRINT
+33: 3610    mvt r3, #LED_ADDRESS
+34: A403    st  r2, [r3]
+35: 1A50    mv  r5, #_PASS
+36: 3820    mvt r4, #HEX_ADDRESS
+37: 8605    ld  r3, [r5]
+38: A604    st  r3, [r4]
+39: 5A01    add r5, #1
+3A: 5801    add r4, #1
+3B: 8605    ld  r3, [r5]
+3C: A604    st  r3, [r4]
+3D: 5A01    add r5, #1
+3E: 5801    add r4, #1
+3F: 8605    ld  r3, [r5]
+40: A604    st  r3, [r4]
+41: 5A01    add r5, #1
+42: 5801    add r4, #1
+43: 8605    ld  r3, [r5]
+44: A604    st  r3, [r4]
+45: 5A01    add r5, #1
+46: 5801    add r4, #1
+47: 8605    ld  r3, [r5]
+48: A604    st  r3, [r4]
+49: 5A01    add r5, #1
+4A: 5801    add r4, #1
+4B: 8605    ld  r3, [r5]
+4C: A604    st  r3, [r4]
+4D: 5A01    add r5, #1
+4E: 5801    add r4, #1
+4F: 1E4F    mv  pc, #HERE
+50: 005E    .word 0b0000000001011110
+51: 0079    .word 0b0000000001111001
+52: 006D    .word 0b0000000001101101
+53: 006D    .word 0b0000000001101101
+54: 0077    .word 0b0000000001110111
+55: 0073    .word 0b0000000001110011
+56: 005E    .word 0b0000000001011110
+57: 0079    .word 0b0000000001111001
+58: 0038    .word 0b0000000000111000
+59: 0030    .word 0b0000000000110000
+5A: 0077    .word 0b0000000001110111
+5B: 0071    .word 0b0000000001110001
+5C: FFFF    .word 0xFFFF
+5D: 01A5    .word 0x01A5
+5E: 015A    .word 0x015A

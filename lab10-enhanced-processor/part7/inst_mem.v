@@ -1,0 +1,91 @@
+module inst_mem(address, clock, data, wren, q);
+    input      [7:0]  address;
+    input             clock;
+    input      [15:0] data;
+    input             wren;
+    output     [15:0] q;
+
+    reg [15:0] mem [0:255];
+    integer i;
+    initial begin
+        for (i = 0; i < 256; i = i + 1) mem[i] = 16'h0000;
+        mem[8'h00] = 16'h1D00;
+        mem[8'h01] = 16'h0A07;
+        mem[8'h02] = 16'h1E2F;
+        mem[8'h03] = 16'h1600;
+        mem[8'h04] = 16'h0003;
+        mem[8'h05] = 16'h1405;
+        mem[8'h06] = 16'h3820;
+        mem[8'h07] = 16'h0A07;
+        mem[8'h08] = 16'h1E22;
+        mem[8'h09] = 16'h0A01;
+        mem[8'h0A] = 16'h123E;
+        mem[8'h0B] = 16'h4200;
+        mem[8'h0C] = 16'h8001;
+        mem[8'h0D] = 16'hA004;
+        mem[8'h0E] = 16'h5801;
+        mem[8'h0F] = 16'h0005;
+        mem[8'h10] = 16'h7401;
+        mem[8'h11] = 16'hF407;
+        mem[8'h12] = 16'h1000;
+        mem[8'h13] = 16'hA004;
+        mem[8'h14] = 16'h3230;
+        mem[8'h15] = 16'h8201;
+        mem[8'h16] = 16'hD3FF;
+        mem[8'h17] = 16'h5201;
+        mem[8'h18] = 16'h15FF;
+        mem[8'h19] = 16'h7401;
+        mem[8'h1A] = 16'hF419;
+        mem[8'h1B] = 16'h7201;
+        mem[8'h1C] = 16'hF418;
+        mem[8'h1D] = 16'h5601;
+        mem[8'h1E] = 16'hF604;
+        mem[8'h1F] = 16'h0A07;
+        mem[8'h20] = 16'h1E2F;
+        mem[8'h21] = 16'hF003;
+        mem[8'h22] = 16'h7C01;
+        mem[8'h23] = 16'hA406;
+        mem[8'h24] = 16'h1200;
+        mem[8'h25] = 16'h1409;
+        mem[8'h26] = 16'h6400;
+        mem[8'h27] = 16'hF62B;
+        mem[8'h28] = 16'h5201;
+        mem[8'h29] = 16'h700A;
+        mem[8'h2A] = 16'hF025;
+        mem[8'h2B] = 16'h8406;
+        mem[8'h2C] = 16'h5C01;
+        mem[8'h2D] = 16'h5A01;
+        mem[8'h2E] = 16'h0E05;
+        mem[8'h2F] = 16'h1000;
+        mem[8'h30] = 16'h3220;
+        mem[8'h31] = 16'hA001;
+        mem[8'h32] = 16'h5201;
+        mem[8'h33] = 16'hA001;
+        mem[8'h34] = 16'h5201;
+        mem[8'h35] = 16'hA001;
+        mem[8'h36] = 16'h5201;
+        mem[8'h37] = 16'hA001;
+        mem[8'h38] = 16'h5201;
+        mem[8'h39] = 16'hA001;
+        mem[8'h3A] = 16'h5201;
+        mem[8'h3B] = 16'hA001;
+        mem[8'h3C] = 16'h5A01;
+        mem[8'h3D] = 16'h0E05;
+        mem[8'h3E] = 16'h003F;
+        mem[8'h3F] = 16'h0006;
+        mem[8'h40] = 16'h005B;
+        mem[8'h41] = 16'h004F;
+        mem[8'h42] = 16'h0066;
+        mem[8'h43] = 16'h006D;
+        mem[8'h44] = 16'h007D;
+        mem[8'h45] = 16'h0007;
+        mem[8'h46] = 16'h007F;
+        mem[8'h47] = 16'h006F;
+    end
+
+    always @(posedge clock) begin
+        if (wren) mem[address] <= data;
+    end
+
+    assign q = mem[address];
+endmodule

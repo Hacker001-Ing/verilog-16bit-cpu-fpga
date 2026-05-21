@@ -1,0 +1,15 @@
+00: 3610    mvt r3, #LED_ADDRESS
+01: 3830    mvt r4, #SW_ADDRESS
+02: 1000    mv  r0, #0
+03: A003    st  r0, [r3]
+04: 8204    ld  r1, [r4]
+05: D3FF    and r1, #0x1FF
+06: 5201    add r1, #1
+07: 15FF    mv  r2, #0x1FF
+08: 7401    sub r2, #1
+09: F408    bne #DLY2
+0A: 7201    sub r1, #1
+0B: F407    bne #DLY1
+0C: 5001    add r0, #1
+0D: F603    bcc #LOOP
+0E: F002    b   #MAIN

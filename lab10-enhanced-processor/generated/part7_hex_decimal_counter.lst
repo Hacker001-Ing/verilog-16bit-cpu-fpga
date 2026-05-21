@@ -1,0 +1,72 @@
+00: 1D00    mv  r6, #STACK
+01: 0A07    mv  r5, pc
+02: 1E2F    mv  pc, #BLANK
+03: 1600    mv  r3, #0
+04: 0003    mv  r0, r3
+05: 1405    mv  r2, #5
+06: 3820    mvt r4, #HEX_ADDRESS
+07: 0A07    mv  r5, pc
+08: 1E22    mv  pc, #DIV10
+09: 0A01    mv  r5, r1
+0A: 123E    mv  r1, #DATA
+0B: 4200    add r1, r0
+0C: 8001    ld  r0, [r1]
+0D: A004    st  r0, [r4]
+0E: 5801    add r4, #1
+0F: 0005    mv  r0, r5
+10: 7401    sub r2, #1
+11: F407    bne #DIGIT_LOOP
+12: 1000    mv  r0, #0
+13: A004    st  r0, [r4]
+14: 3230    mvt r1, #SW_ADDRESS
+15: 8201    ld  r1, [r1]
+16: D3FF    and r1, #0x1FF
+17: 5201    add r1, #1
+18: 15FF    mv  r2, #0x1FF
+19: 7401    sub r2, #1
+1A: F419    bne #WAIT_INNER
+1B: 7201    sub r1, #1
+1C: F418    bne #WAIT_OUTER
+1D: 5601    add r3, #1
+1E: F604    bcc #LOOP
+1F: 0A07    mv  r5, pc
+20: 1E2F    mv  pc, #BLANK
+21: F003    b   #MAIN
+22: 7C01    sub r6, #1
+23: A406    st  r2, [r6]
+24: 1200    mv  r1, #0
+25: 1409    mv  r2, #9
+26: 6400    sub r2, r0
+27: F62B    bcc #RETDIV
+28: 5201    add r1, #1
+29: 700A    sub r0, #10
+2A: F025    b   #DLOOP
+2B: 8406    ld  r2, [r6]
+2C: 5C01    add r6, #1
+2D: 5A01    add r5, #1
+2E: 0E05    mv  pc, r5
+2F: 1000    mv  r0, #0
+30: 3220    mvt r1, #HEX_ADDRESS
+31: A001    st  r0, [r1]
+32: 5201    add r1, #1
+33: A001    st  r0, [r1]
+34: 5201    add r1, #1
+35: A001    st  r0, [r1]
+36: 5201    add r1, #1
+37: A001    st  r0, [r1]
+38: 5201    add r1, #1
+39: A001    st  r0, [r1]
+3A: 5201    add r1, #1
+3B: A001    st  r0, [r1]
+3C: 5A01    add r5, #1
+3D: 0E05    mv  pc, r5
+3E: 003F    .word 0b00111111
+3F: 0006    .word 0b00000110
+40: 005B    .word 0b01011011
+41: 004F    .word 0b01001111
+42: 0066    .word 0b01100110
+43: 006D    .word 0b01101101
+44: 007D    .word 0b01111101
+45: 0007    .word 0b00000111
+46: 007F    .word 0b01111111
+47: 006F    .word 0b01101111

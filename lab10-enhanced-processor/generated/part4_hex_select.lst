@@ -1,0 +1,33 @@
+00: 0A07    mv  r5, pc
+01: 1E0C    mv  pc, #BLANK
+02: 3420    mvt r2, #HEX_ADDRESS
+03: 161B    mv  r3, #DATA
+04: 3830    mvt r4, #SW_ADDRESS
+05: 8004    ld  r0, [r4]
+06: D007    and r0, #0x7
+07: 4400    add r2, r0
+08: 4600    add r3, r0
+09: 8003    ld  r0, [r3]
+0A: A002    st  r0, [r2]
+0B: 1E02    mv  pc, #MAIN
+0C: 1000    mv  r0, #0
+0D: 3220    mvt r1, #HEX_ADDRESS
+0E: A001    st  r0, [r1]
+0F: 5201    add r1, #1
+10: A001    st  r0, [r1]
+11: 5201    add r1, #1
+12: A001    st  r0, [r1]
+13: 5201    add r1, #1
+14: A001    st  r0, [r1]
+15: 5201    add r1, #1
+16: A001    st  r0, [r1]
+17: 5201    add r1, #1
+18: A001    st  r0, [r1]
+19: 5A01    add r5, #1
+1A: 0E05    mv  pc, r5
+1B: 003F    .word 0b00111111
+1C: 0006    .word 0b00000110
+1D: 005B    .word 0b01011011
+1E: 004F    .word 0b01001111
+1F: 0066    .word 0b01100110
+20: 006D    .word 0b01101101

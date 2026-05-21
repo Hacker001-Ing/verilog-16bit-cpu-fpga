@@ -1,0 +1,14 @@
+00: 1002    mv  r0, #2
+01: 7001    sub r0, #1
+02: F401    bne #LOOP
+03: F205    beq #T1
+04: 1E0D    mv  pc, #DEAD
+05: 30FF    mvt r0, #0xFF00
+06: 50FF    add r0, #0xFF
+07: F609    bcc #T2
+08: 1E0D    mv  pc, #DEAD
+09: 5001    add r0, #1
+0A: F80C    bcs #T3
+0B: 1E0D    mv  pc, #DEAD
+0C: F000    b   #MAIN
+0D: 1E0D    mv  pc, #DEAD
